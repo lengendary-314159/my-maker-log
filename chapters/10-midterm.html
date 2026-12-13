@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAPTER 10 | 桌面超声波雷达</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    background: #f2f5f9;
+    color: #263445;
+    line-height: 1.85;
+}
+
+/* 顶部导航 */
+nav {
+    height: 65px;
+    background: #102b4c;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    color: white;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-text {
+    font-size: 13px;
+    color: #c6d7e9;
+}
+
+/* 顶部横幅 */
+.hero {
+    min-height: 420px;
+    background:
+        linear-gradient(rgba(5, 22, 43, .58),
+                        rgba(5, 22, 43, .76)),
+        url("../images/maker-workshop.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px 10%;
+    color: white;
+}
+
+.hero-label {
+    color: #69baff;
+    font-size: 17px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #dce9f7;
+    font-size: 17px;
+    max-width: 700px;
+}
+
+.hero-line {
+    width: 75px;
+    height: 4px;
+    background: #2785d8;
+    margin-top: 25px;
+}
+
+/* 项目状态 */
+.project-status {
+    max-width: 1050px;
+    margin: -30px auto 35px;
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    padding: 23px 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    box-shadow: 0 6px 25px rgba(20, 50, 80, .09);
+}
+
+.status-item {
+    border-right: 1px solid #e5ebf1;
+    padding-left: 15px;
+}
+
+.status-item:last-child {
+    border-right: none;
+}
+
+.status-label {
+    color: #8393a4;
+    font-size: 13px;
+}
+
+.status-value {
+    font-size: 17px;
+    font-weight: bold;
+    color: #17436b;
+    margin-top: 5px;
+}
+
+/* 主体 */
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 27px;
+    box-shadow: 0 4px 18px rgba(20, 50, 80, .05);
+}
+
+.section-title {
+    color: #173c63;
+    font-size: 23px;
+    border-left: 5px solid #2785d8;
+    padding-left: 14px;
+    margin-bottom: 22px;
+}
+
+.section h3 {
+    color: #244d73;
+    font-size: 18px;
+    margin: 22px 0 10px;
+}
+
+.section p {
+    color: #526172;
+    margin-bottom: 14px;
+}
+
+/* 图片 */
+.content-image {
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    display: block;
+    margin: 20px auto 10px;
+    border-radius: 9px;
+    background: #f3f6f9;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 22px 0;
+}
+
+.image-grid img {
+    width: 100%;
+    height: 290px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: #f3f6f9;
+}
+
+.caption {
+    text-align: center;
+    color: #8997a6;
+    font-size: 13px;
+    margin: 8px 0 20px;
+}
+
+/* 信息块 */
+.info-box {
+    background: #edf5fc;
+    border-left: 4px solid #2785d8;
+    padding: 17px 21px;
+    border-radius: 5px;
+    margin: 20px 0;
+    color: #49647d;
+}
+
+.info-box strong {
+    color: #174d7b;
+}
+
+/* 硬件卡片 */
+.hardware-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.hardware-card {
+    background: #f5f8fb;
+    border: 1px solid #e2eaf1;
+    border-radius: 9px;
+    padding: 19px;
+}
+
+.hardware-card h3 {
+    margin: 0 0 8px;
+    color: #1c4d76;
+}
+
+.hardware-card p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* 表格 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #dce5ee;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #eaf2fa;
+    color: #214d75;
+}
+
+/* 流程 */
+.flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.flow-item {
+    background: #eaf3fc;
+    border: 1px solid #cfe0f1;
+    color: #174d7b;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.flow-arrow {
+    color: #368bd1;
+    font-size: 22px;
+}
+
+/* 视频 */
+.video-box {
+    background: #071a2d;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 22px 0;
+}
+
+.video-box video {
+    width: 100%;
+    max-height: 560px;
+    display: block;
+}
+
+/* 问题记录 */
+.problem-card {
+    background: #fff9ed;
+    border: 1px solid #f2dfb9;
+    border-radius: 9px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.problem-card h3 {
+    color: #916526;
+    margin: 0 0 8px;
+}
+
+/* 总结 */
+.summary {
+    background: #102b4c;
+    color: white;
+    padding: 32px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.summary h2 {
+    margin-bottom: 15px;
+}
+
+.summary p {
+    color: #d8e5f2;
+}
+
+/* 章节导航 */
+.chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.chapter-nav a {
+    text-decoration: none;
+    color: #24577f;
+    background: white;
+    border: 1px solid #dce5ee;
+    padding: 12px 20px;
+    border-radius: 7px;
+    transition: .2s;
+}
+
+.chapter-nav a:hover {
+    background: #102b4c;
+    color: white;
+}
+
+footer {
+    background: #102b4c;
+    color: #b9cadd;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* 手机适配 */
+@media(max-width: 700px) {
+    .hero {
+        min-height: 330px;
+        padding: 45px 7%;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .project-status {
+        margin: 15px 15px 25px;
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .status-item {
+        border-right: none;
+        border-bottom: 1px solid #e5ebf1;
+        padding: 0 0 12px;
+    }
+
+    .status-item:last-child {
+        border-bottom: none;
+    }
+
+    .section {
+        padding: 22px;
+    }
+
+    .image-grid,
+    .hardware-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .image-grid img {
+        height: auto;
+        max-height: 380px;
+    }
+
+    .chapter-nav {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MY MAKER LOG</div>
+    <div class="nav-text">2026 AUTUMN · MAKER COURSE</div>
+</nav>
+
+<!-- 顶部横幅 -->
+<header class="hero">
+    <div class="hero-label">CHAPTER 10</div>
+    <h1>桌面超声波雷达</h1>
+    <p>
+        从硬件选型到程序设计，从三维建模到实物调试，
+        记录一次完整的嵌入式创客项目实践。
+    </p>
+    <div class="hero-line"></div>
+</header>
+
+<!-- 项目基本信息 -->
+<div class="project-status">
+    <div class="status-item">
+        <div class="status-label">PROJECT</div>
+        <div class="status-value">桌面超声波雷达</div>
+    </div>
+
+    <div class="status-item">
+        <div class="status-label">MAIN CONTROLLER</div>
+        <div class="status-value">ESP32-S2 Mini</div>
+    </div>
+
+    <div class="status-item">
+        <div class="status-label">CURRENT STAGE</div>
+        <div class="status-value">项目调试阶段</div>
+    </div>
+</div>
+
+<main class="container">
+
+    <!-- 01 项目背景 -->
+    <section class="section">
+        <h2 class="section-title">01 · 项目背景与设计目标</h2>
+
+        <p>
+            本次中期创客项目选择制作一套桌面超声波雷达。
+            项目的主要思路是将超声波测距、舵机运动控制、
+            嵌入式程序和显示模块结合起来，
+            尝试实现一个能够感知周围环境的桌面电子装置。
+        </p>
+
+        <p>
+            与单独使用传感器测量距离不同，
+            本项目希望利用舵机带动超声波传感器改变朝向，
+            在不同方向获取距离信息，
+            并通过 OLED 屏幕呈现相关数据。
+        </p>
+
+        <h3>项目预期功能</h3>
+
+        <div class="hardware-grid">
+            <div class="hardware-card">
+                <h3>01 · 方向扫描</h3>
+                <p>通过舵机改变超声波传感器的朝向。</p>
+            </div>
+
+            <div class="hardware-card">
+                <h3>02 · 距离测量</h3>
+                <p>利用 HC-SR04 获取目标物体的距离信息。</p>
+            </div>
+
+            <div class="hardware-card">
+                <h3>03 · 数据处理</h3>
+                <p>由 ESP32-S2 Mini 处理传感器数据。</p>
+            </div>
+
+            <div class="hardware-card">
+                <h3>04 · OLED显示</h3>
+                <p>尝试将扫描方向与距离数据可视化。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 硬件组成 -->
+    <section class="section">
+        <h2 class="section-title">02 · 硬件系统组成</h2>
+
+        <p>
+            项目以 ESP32-S2 Mini 为主控平台，
+            配合超声波传感器、舵机和 OLED 显示屏，
+            构成基本的雷达系统硬件。
+        </p>
+
+        <table>
+            <tr>
+                <th>元器件</th>
+                <th>型号</th>
+                <th>主要作用</th>
+            </tr>
+            <tr>
+                <td>主控板</td>
+                <td>ESP32-S2 Mini</td>
+                <td>程序运行与数据处理</td>
+            </tr>
+            <tr>
+                <td>超声波传感器</td>
+                <td>HC-SR04</td>
+                <td>测量目标距离</td>
+            </tr>
+            <tr>
+                <td>舵机</td>
+                <td>SG90</td>
+                <td>调整传感器朝向</td>
+            </tr>
+            <tr>
+                <td>显示屏</td>
+                <td>SSD1306 OLED</td>
+                <td>显示扫描信息</td>
+            </tr>
+        </table>
+
+        <div class="info-box">
+            <strong>系统设计思路：</strong>
+            主控负责协调舵机运动、传感器数据采集
+            和显示模块工作，各模块通过程序建立联系。
+        </div>
+    </section>
+
+    <!-- 03 系统工作流程 -->
+    <section class="section">
+        <h2 class="section-title">03 · 系统工作原理</h2>
+
+        <p>
+            雷达系统的基本工作流程可以分为几个部分：
+            主控发送舵机控制信号，舵机改变传感器朝向，
+            超声波传感器获取距离信息，
+            主控处理数据后尝试在 OLED 上显示。
+        </p>
+
+        <div class="flow">
+            <div class="flow-item">ESP32-S2</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">SG90舵机</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">HC-SR04</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">数据处理</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">OLED</div>
+        </div>
+
+        <h3>超声波测距原理</h3>
+
+        <p>
+            HC-SR04 通过发射超声波并接收反射回来的信号，
+            根据超声波传播所需的时间估算目标距离。
+            在理想情况下，可以利用传播时间和声速计算距离。
+        </p>
+
+        <p>
+            由于声波需要经历发射和返回两个过程，
+            因此计算时需要考虑往返时间。
+        </p>
+
+        <div class="info-box">
+            <strong>距离计算关系：</strong>
+            距离 = 声速 × 超声波往返时间 ÷ 2。
+        </div>
+    </section>
+
+    <!-- 04 三维建模 -->
+    <section class="section">
+        <h2 class="section-title">04 · 三维建模与结构设计</h2>
+
+        <p>
+            除了电子硬件和程序设计，
+            项目还涉及桌面装置的外观与机械结构设计。
+            通过三维建模，可以提前规划主控板、
+            舵机和传感器之间的安装关系。
+        </p>
+
+        <p>
+            结构设计需要考虑零件尺寸、安装空间、
+            舵机转动范围以及传感器的朝向。
+            后续可以结合实际装配情况继续调整模型。
+        </p>
+
+        <div class="info-box">
+            <strong>设计思考：</strong>
+            电子系统能够正常工作只是项目的一部分，
+            还需要考虑结构稳定性、安装便利性和整体外观。
+        </div>
+    </section>
+
+    <!-- 05 实物展示 -->
+    <section class="section">
+        <h2 class="section-title">05 · 项目实物展示</h2>
+
+        <p>
+            以下记录当前桌面超声波雷达项目的实物情况。
+            图片用于展示已经开展的制作与调试工作，
+            后续可以根据项目进度继续更新。
+        </p>
+
+        <div class="image-grid">
+            <div>
+                <img src="../images/radar-01.jpg"
+                     alt="桌面超声波雷达项目照片一">
+                <p class="caption">图 10-1 · 雷达项目实物记录（一）</p>
+            </div>
+
+            <div>
+                <img src="../images/radar-02.jpg"
+                     alt="桌面超声波雷达项目照片二">
+                <p class="caption">图 10-2 · 雷达项目实物记录（二）</p>
+            </div>
+        </div>
+
+        <h3>项目动态记录</h3>
+
+        <div class="video-box">
+            <video controls preload="metadata">
+                <source src="../images/radar-video.mp4"
+                        type="video/mp4">
+                当前浏览器不支持播放该视频。
+            </video>
+        </div>
+
+        <p class="caption">
+            视频 · 桌面超声波雷达项目过程记录
+        </p>
+    </section>
+
+    <!-- 06 程序设计 -->
+    <section class="section">
+        <h2 class="section-title">06 · 软件程序设计</h2>
+
+        <p>
+            项目使用 Arduino IDE 进行 ESP32-S2 Mini 程序开发。
+            程序主要涉及舵机控制、超声波测距、
+            OLED 屏幕显示以及数据处理等内容。
+        </p>
+
+        <h3>主要程序模块</h3>
+
+        <table>
+            <tr>
+                <th>程序模块</th>
+                <th>主要任务</th>
+            </tr>
+            <tr>
+                <td>舵机控制</td>
+                <td>控制扫描角度与运动方向</td>
+            </tr>
+            <tr>
+                <td>超声波测距</td>
+                <td>获取传感器返回的时间信息</td>
+            </tr>
+            <tr>
+                <td>坐标计算</td>
+                <td>根据角度和距离计算显示位置</td>
+            </tr>
+            <tr>
+                <td>OLED绘图</td>
+                <td>绘制雷达界面与相关数据</td>
+            </tr>
+        </table>
+
+        <div class="info-box">
+            <strong>编程学习收获：</strong>
+            在项目开发中，将函数、变量、条件判断、
+            循环结构和数学计算等知识应用到实际硬件控制中。
+        </div>
+    </section>
+
+    <!-- 07 调试问题 -->
+    <section class="section">
+        <h2 class="section-title">07 · 项目调试与问题记录</h2>
+
+        <p>
+            在实际调试过程中，超声波传感器的数据采集
+            出现了一些异常情况，说明系统还需要进一步检查和优化。
+        </p>
+
+        <div class="problem-card">
+            <h3>问题一：No Echo</h3>
+            <p>
+                程序在部分测量过程中无法正常获取回波信号，
+                导致距离数据不能稳定返回。
+            </p>
+        </div>
+
+        <div class="problem-card">
+            <h3>问题二：测距数据异常</h3>
+            <p>
+                部分测量结果存在波动，需要进一步检查
+                传感器连接、供电、信号电平以及程序测量逻辑。
+            </p>
+        </div>
+
+        <div class="problem-card">
+            <h3>后续改进方向</h3>
+            <p>
+                计划从硬件连接、传感器信号、
+                程序采样和数据处理等方面逐步排查，
+                提高系统运行的稳定性。
+            </p>
+        </div>
+
+        <div class="info-box">
+            <strong>阶段性记录：</strong>
+            当前项目仍处于调试和完善阶段。
+            对问题进行记录和分析，也是创客项目开发的重要组成部分。
+        </div>
+    </section>
+
+    <!-- 08 项目总结 -->
+    <section class="section">
+        <h2 class="section-title">08 · 项目总结与反思</h2>
+
+        <p>
+            通过桌面超声波雷达项目，
+            我尝试将嵌入式主控、传感器、执行器、
+            显示屏和三维结构设计结合起来，
+            将课堂中学习的知识应用到实际制作过程中。
+        </p>
+
+        <p>
+            项目过程中也遇到了测距异常等问题。
+            这些问题让我认识到，
+            一个完整的电子系统不仅需要程序设计，
+            还需要硬件连接、信号处理和实际测试相互配合。
+        </p>
+
+        <p>
+            后续将继续完善传感器测距功能，
+            优化雷达显示效果，并根据实际运行情况
+            调整整体结构设计。
+        </p>
+    </section>
+
+    <!-- 总结 -->
+    <section class="summary">
+        <h2>CHAPTER 10 · PROJECT SUMMARY</h2>
+        <p>
+            从最初的设计构思到硬件连接、程序开发和实物调试，
+            桌面超声波雷达项目让我进一步理解了
+            嵌入式系统中软件、硬件与机械结构之间的联系。
+            项目仍在持续完善，而每一次调试和修改，
+            都是从创意走向真实作品的重要一步。
+        </p>
+    </section>
+
+    <!-- 章节导航 -->
+    <div class="chapter-nav">
+        <a href="09-motor.html">← 上一章：电机项目</a>
+        <a href="../index.html">返回课程首页</a>
+        <a href="11-pcb.html">下一章：PCB设计 →</a>
+    </div>
+
+</main>
+
+<footer>
+    MY MAKER LOG · 2026 AUTUMN
+    <br>
+    从代码到实物，记录每一次创造
+</footer>
+
+</body>
+</html>
